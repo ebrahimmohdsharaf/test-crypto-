@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CryptoTrade Pro - Real-time Cryptocurrency Trading Platform</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body class="dark-theme">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <h1>CryptoTrade Pro</h1>
+                <span class="version">v2.0</span>
+            </div>
+            <div class="nav-controls">
+                <button class="theme-toggle" id="themeToggle">
+                    <i data-lucide="sun"></i>
+                </button>
+                <div class="market-status">
+                    <span class="status-dot"></span>
+                    <span>Market Open</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Market Overview Cards -->
+        <section class="market-overview">
+            <div class="overview-card total-market">
+                <h3>Total Market Cap</h3>
+                <p class="value" id="totalMarketCap">$0</p>
+                <p class="change positive" id="totalMarketChange">0.00%</p>
+            </div>
+            <div class="overview-card btc-dominance">
+                <h3>Bitcoin Dominance</h3>
+                <p class="value" id="btcDominance">0%</p>
+                <p class="change" id="btcDominanceChange">0.00%</p>
+            </div>
+            <div class="overview-card active-coins">
+                <h3>Active Cryptos</h3>
+                <p class="value" id="activeCoins">0</p>
+                <p class="change">Markets</p>
+            </div>
+        </section>
+
+        <!-- Dashboard Grid -->
+        <div class="dashboard-grid">
+            <!-- Real-time Price Table -->
+            <section class="dashboard-section price-table-section">
+                <div class="section-header">
+                    <h2>Market Overview</h2>
+                    <div class="section-controls">
+                        <select class="timeframe-select" id="timeframeSelect">
+                            <option value="1H">1H</option>
+                            <option value="24H" selected>24H</option>
+                            <option value="7D">7D</option>
+                            <option value="30D">30D</option>
+                        </select>
+                        <button class="refresh-btn" id="refreshBtn">
+                            <i data-lucide="refresh-cw"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="price-table-container">
+                    <table class="price-table" id="priceTable">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Name</th>
+                                <th>Price</th>
+                                <th>24h %</th>
+                                <th>Market Cap</th>
+                                <th>Volume (24h)</th>
+                                <th>Last Update</th>
+                                <th>Chart</th>
+                            </tr>
+                        </thead>
+                        <tbody id="priceTableBody">
+                            <!-- Dynamic content will be inserted here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Trading Signals Panel -->
+            <section class="dashboard-section signals-section">
+                <div class="section-header">
+                    <h2>Trading Signals</h2>
+                    <select class="signal-filter" id="signalFilter">
+                        <option value="all">All Signals</option>
+                        <option value="buy">Buy</option>
+                        <option value="hold">Hold</option>
+                        <option value="sell">Sell</option>
+                    </select>
+                </div>
+                <div class="signals-container" id="signalsContainer">
+                    <!-- Dynamic signals will be inserted here -->
+                </div>
+            </section>
+
+            <!-- Technical Analysis Chart -->
+            <section class="dashboard-section chart-section">
+                <div class="section-header">
+                    <h2>Technical Analysis</h2>
+                    <div class="chart-controls">
+                        <select class="coin-select" id="coinSelect">
+                            <option value="bitcoin">Bitcoin (BTC)</option>
+                            <option value="ethereum">Ethereum (ETH)</option>
+                            <option value="solana">Solana (SOL)</option>
+                            <option value="cardano">Cardano (ADA)</option>
+                            <option value="polkadot">Polkadot (DOT)</option>
+                        </select>
+                        <div class="indicator-controls">
+                            <button class="indicator-btn active" data-indicator="rsi">RSI</button>
+                            <button class="indicator-btn" data-indicator="macd">MACD</button>
+                            <button class="indicator-btn" data-indicator="sma">SMA</button>
+                            <button class="indicator-btn" data-indicator="bollinger">BOLL</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="priceChart"></canvas>
+                </div>
+                <div class="chart-legend" id="chartLegend">
+                    <!-- Dynamic legend content -->
+                </div>
+            </section>
+
+            <!-- Price Predictions -->
+            <section class="dashboard-section predictions-section">
+                <div class="section-header">
+                    <h2>Price Predictions</h2>
+                    <div class="prediction-tabs">
+                        <button class="tab-btn active" data-tab="short">Short-term</button>
+                        <button class="tab-btn" data-tab="long">Long-term</button>
+                    </div>
+                </div>
+                <div class="predictions-container">
+                    <div class="tab-content active" id="shortTerm">
+                        <h3>1-7 Days Forecast</h3>
+                        <div class="predictions-grid" id="shortPredictions">
+                            <!-- Dynamic short-term predictions -->
+                        </div>
+                    </div>
+                    <div class="tab-content" id="longTerm">
+                        <h3>1-3 Months Forecast</h3>
+                        <div class="predictions-grid" id="longPredictions">
+                            <!-- Dynamic long-term predictions -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Market Sentiment -->
+            <section class="dashboard-section sentiment-section">
+                <div class="section-header">
+                    <h2>Market Sentiment</h2>
+                    <button class="sentiment-refresh" id="sentimentRefresh">
+                        <i data-lucide="refresh-cw"></i>
+                    </button>
+                </div>
+                <div class="sentiment-grid">
+                    <div class="sentiment-card fear-greed">
+                        <h3>Fear & Greed Index</h3>
+                        <div class="sentiment-score">
+                            <span class="score" id="fearGreedScore">--</span>
+                            <div class="score-bar">
+                                <div class="score-fill" id="fearGreedFill"></div>
+                            </div>
+                        </div>
+                        <p class="sentiment-label" id="fearGreedLabel">Loading...</p>
+                    </div>
+                    <div class="sentiment-card social-volume">
+                        <h3>Social Volume</h3>
+                        <div class="sentiment-metric" id="socialVolume">--</div>
+                        <p class="sentiment-description">Mentions across social media</p>
+                    </div>
+                    <div class="sentiment-card news-sentiment">
+                        <h3>News Sentiment</h3>
+                        <div class="sentiment-indicator" id="newsSentiment">--</div>
+                        <p class="sentiment-description">Media sentiment analysis</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Top Gainers/Losers -->
+            <section class="dashboard-section movers-section">
+                <div class="section-header">
+                    <h2>Market Movers</h2>
+                    <div class="mover-tabs">
+                        <button class="tab-btn active" data-mover="gainers">Top Gainers</button>
+                        <button class="tab-btn" data-mover="losers">Top Losers</button>
+                    </div>
+                </div>
+                <div class="movers-container">
+                    <div class="tab-content active" id="gainers">
+                        <div class="movers-list" id="gainersList">
+                            <!-- Dynamic content -->
+                        </div>
+                    </div>
+                    <div class="tab-content" id="losers">
+                        <div class="movers-list" id="losersList">
+                            <!-- Dynamic content -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>CryptoTrade Pro</h3>
+                <p>Professional cryptocurrency trading platform with real-time analysis and trading signals.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Features</h4>
+                <ul>
+                    <li>Real-time Prices</li>
+                    <li>Technical Analysis</li>
+                    <li>Trading Signals</li>
+                    <li>Price Predictions</li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Market Data</h4>
+                <p>Powered by CoinGecko API</p>
+                <p>Updated every 30 seconds</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 CryptoTrade Pro. Data is for informational purposes only.</p>
+        </div>
+    </footer>
+
+    <!-- Loading Spinner -->
+    <div class="loading-spinner" id="loadingSpinner">
+        <div class="spinner"></div>
+        <p>Loading market data...</p>
+    </div>
+
+    <!-- Scripts -->
+    <script src="scripts/utils.js"></script>
+    <script src="scripts/api.js"></script>
+    <script src="scripts/technical-analysis.js"></script>
+    <script src="scripts/trading-signals.js"></script>
+    <script src="scripts/predictions.js"></script>
+    <script src="scripts/chart-manager.js"></script>
+    <script src="scripts/app.js"></script>
+</body>
+</html>
